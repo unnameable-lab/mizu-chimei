@@ -1,0 +1,42 @@
+/* 色地名の地図シリーズ 共通スタイル */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#12181d);--ink:light-dark(#1b2126,#e8e6e1);--mute:light-dark(#5d656b,#9aa3a9);--line:light-dark(#d9d5cc,#2a343b);--card:light-dark(#fffdf8,#1a2228);--acc:#c8442c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:22px max(4vw,16px) 14px}
+.back{font-size:14px;color:var(--mute)}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:6px 0 0;text-wrap:balance}
+.sub{color:var(--mute);font-size:15px;margin:8px 0 0;max-width:52em}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;border-top:1px solid var(--line);align-items:start}
+.fig{position:sticky;top:0;height:min(80vh,860px);min-height:420px;background:#1d2b36;overflow:hidden;touch-action:none;cursor:grab}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig.drag{cursor:grabbing}
+.ctl{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 24px)}
+.ctl button{min-width:44px;height:44px;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.92);color:#1b2126;font-size:14px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ctl button[data-z]{font-size:20px;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tip{position:absolute;pointer-events:none;background:rgba(255,253,248,.97);color:#1b2126;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:270px;display:none;z-index:2}
+.tip b{font-size:15px}
+.key{position:absolute;right:12px;bottom:12px;background:rgba(18,24,29,.85);color:#e8e6e1;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;max-width:240px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+aside{padding:18px 18px 26px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+aside h2{font-size:13px;color:var(--mute);margin:0 0 8px}
+.verdict{font-size:17px;line-height:1.55;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:19px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.chip[aria-pressed=false]{opacity:.38}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:40px}
+.chk input{width:20px;height:20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:400}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:4px;position:relative;margin-top:4px}
+.bar span{position:absolute;top:0;bottom:0;border-radius:4px}
+.up{color:#2f8a3e}.dn{color:#b23a2a}
+.src{font-size:12px;color:var(--mute);line-height:1.65}
+.note{font-size:13px;color:var(--mute);line-height:1.6;margin:0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:64vh}aside{border-left:0}}

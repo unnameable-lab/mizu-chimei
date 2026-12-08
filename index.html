@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水の地名 ― 地図の澱</title>
+<meta name="description" content="川・沢・池・沼・浦・津・泉・井・堀・窪。水に関する字を含む全国24,569の町を、6つのまとまりに分けて地図に載せました。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.grp{width:100%;border-collapse:collapse;font-size:14px}
+.grp td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.grp td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.grp small{color:var(--mute)}
+.chars{display:flex;flex-wrap:wrap;gap:5px}
+.chars button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 9px;font-size:13px;cursor:pointer}
+.chars button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chars button span{color:var(--mute);font-size:11px;margin-left:3px}
+.chars button[aria-pressed=true] span{color:inherit}
+.q{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.shown{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+</head>
+<body>
+<header><a class="back" href="https://unnameable-lab.github.io/chizu/">← 地図の澱</a><h1>町の5つに1つは、名前に水を持っている</h1><p class="sub">川・沢・池・沼・浦・津・泉・井・堀・窪。水に関する字を含む町（大字・町丁目）を全国から拾い出すと、120,132のうち24,569、およそ2割になりました。6つのまとまりに分けて、地図に載せています。</p></header>
+<div class="wrap">
+<div class="fig" id="fig">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button><button data-j="tokyo">東京</button><button data-j="osaka">大阪</button><button data-j="kyushu">九州</button><button data-j="tohoku">東北</button></div>
+<div class="tip"></div>
+<div class="key">点＝水の字を含む町。色はまとまり（複数あるときは最初のもの）</div>
+</div>
+<aside>
+<div><h2>6つのまとまり</h2><table class="grp" id="grp"></table>
+<p class="note">一つの町が複数のまとまりに入ることがあります（たとえば「池ノ川」は池と川の両方）。</p></div>
+<div><h2>字で絞る</h2><div class="chars" id="chars"></div></div>
+<div><h2>名前で探す</h2><input class="q" id="q" type="search" placeholder="例：清水、沼田、浦和"><p class="shown" id="shown"></p></div>
+<div><h2>拾い方</h2><p class="note">住所データの「大字・町丁目」から、同じ町の一丁目・二丁目…はまとめて1つと数えました。字の候補は、川・河・沢・澤・瀬・淵・渕・滝・瀧／池・沼・湖・潟・谷地／浦・浜・濱・江・湊・津・洲・州・渚・磯・汐・潮／泉・井・湧・清水／堀・溝・堰・樋・堤・用水／窪・久保・谷戸。「谷」は水よりも地形の字として使われることが多いので、今回は外しました。</p>
+<p class="note">字が入っていても、水と関係のない由来の名前も含まれています（人名や当て字など）。<b>この地図から、その土地が低い・水に浸かりやすいと判断しないでください。</b>土地の水の危なさは、市町村のハザードマップで確かめてください。名前と土地が本当に合っているか（水の地名は今も低いか）は、次の答え合わせで確かめます。</p></div>
+<p class="src">出典：地名：「Geolonia 住所データ」（株式会社Geolonia、CC BY 4.0）を加工して作成。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。</p>
+</aside>
+</div>
+<script src="assets/engine.js"></script>
+<script>
+{
+const esc=IRO.esc;
+const GR=[['川と流れ','#3fb6e6','川・河・沢・瀬・淵・滝'],['池・沼・湿地','#2bb3a0','池・沼・湖・潟・谷地'],['海と岸','#2f6fe0','浦・浜・江・湊・津・洲・磯・潮'],['湧き水と井戸','#b8ecf5','泉・井・湧・清水'],['人が引いた水','#f08c1c','堀・溝・堰・樋・堤'],['くぼ地','#b07a45','窪・久保・谷戸']];
+let on=new Set(GR.map((_,i)=>i)),ch=null,q='',C=[],P=[];
+const first=m=>{for(let i=0;i<6;i++)if(m&1<<i)return i;return 0};
+const m=IRO.create({el:document.getElementById('fig'),points:[],landUrl:'assets/land.json',radius:()=>2.4,
+  color:p=>GR[first(p.g)][1],
+  tip:p=>`<b>${esc(p.n)}</b><br>${esc(C[p.c])}<br>水の字：${esc([...p.k].join('・'))}<br>${GR.filter((_,i)=>p.g&1<<i).map(g=>esc(g[0])).join('／')}`});
+const ok=p=>GR.some((_,i)=>on.has(i)&&(p.g&1<<i))&&(!ch||p.k.includes(ch))&&(!q||p.n.includes(q)||C[p.c].includes(q));
+function apply(){m.setFilter(ok);document.getElementById('shown').textContent=P.filter(ok).length.toLocaleString()+' の町を表示中'}
+fetch('data.json').then(r=>r.json()).then(d=>{
+  C=d.c;P=d.p.map(a=>({n:a[0],c:a[1],g:a[2],k:a[3],lat:a[4],lon:a[5]}));
+  const cnt=GR.map((_,i)=>P.filter(p=>p.g&1<<i).length);
+  document.getElementById('grp').innerHTML=GR.map((g,i)=>`<tr><td><label><input type="checkbox" data-g="${i}" checked> <i style="background:${g[1]}"></i><b>${g[0]}</b></label><br><small>${g[2]}</small></td><td class="n">${cnt[i].toLocaleString()}</td></tr>`).join('');
+  const kc={};for(const p of P)for(const k of new Set(p.k.match(/清水|久保|谷地|谷戸|用水|./g)))kc[k]=(kc[k]||0)+1;
+  document.getElementById('chars').innerHTML=Object.entries(kc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button data-k="${k}" aria-pressed="false">${k}<span>${n.toLocaleString()}</span></button>`).join('');
+  m.setPoints(P);apply();
+});
+document.getElementById('grp').addEventListener('change',e=>{const i=+e.target.dataset.g;e.target.checked?on.add(i):on.delete(i);apply()});
+document.getElementById('chars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ch=ch===b.dataset.k?null:b.dataset.k;document.querySelectorAll('#chars button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===ch));apply()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();apply()});
+}
+</script>
+</body>
+</html>
