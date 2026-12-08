@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水の地名は今も低いか ― 地図の澱</title>
+<meta name="description" content="水の字を持つ全国の町を、地形の標高と1976年の土地利用で答え合わせしました。沼・潟・江・溝の町は田と水辺の上に、沢・滝の町は山の谷底にありました。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.sc{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.sc text{font:11px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+.sc .ax{fill:var(--mute);font-size:10.5px}
+.sc circle{cursor:pointer}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:4px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}
+.tbl .up{color:#2f8a3e;font-weight:700}.tbl .dn{color:#b23a2a;font-weight:700}
+.key2 span{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.key2 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pick{display:flex;flex-wrap:wrap;gap:5px}
+.pick button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 10px;font-size:13px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+</head>
+<body>
+<header><a class="back" href="../">← 水の地名</a>　<a class="back" href="https://unnameable-lab.github.io/chizu/">地図の澱</a>
+<h1 style="word-break:keep-all">沼と潟の町は田の上に、<wbr>沢と滝の町は谷の底にある</h1>
+<p class="sub">「水の地名は今も低いのか」を、全国24,569の町で答え合わせしました。水の字をひとまとめにすると、ほとんど何も言えません。ところが字ごとに分けると、沼・潟・江・溝・谷地は50年前の田と水辺の上に、沢・滝は山の谷底に、はっきり寄っていました。</p></header>
+<div class="wrap">
+<div class="fig" id="fig">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button><button data-j="tokyo">東京</button><button data-j="osaka">大阪</button><button data-j="tohoku">東北</button></div>
+<div class="tip"></div>
+<div class="key key2"><span><i style="background:#2f6fe0"></i>1976年に田・水辺</span><span><i style="background:#f08c1c"></i>谷底・くぼみ</span><span><i style="background:#9b59d0"></i>両方</span><span><i style="background:#9aa3a9"></i>どちらでもない</span></div>
+</div>
+<aside>
+<div><h2>答え</h2><p class="verdict">「水の地名」は一つの意味ではありませんでした。<b>沼・潟・江・溝・谷地・堀は平らな低地の水</b>で、1976年に田や水辺だった割合が同じ県の町の<b>1.2〜1.9倍</b>。<b>沢・滝は山の水</b>で、周りより低い谷底にある割合が<b>1.4〜1.6倍</b>、そのかわり田は少ない（0.5〜0.6倍）。<b>浜は海辺の砂の水</b>で、田でも谷底でもありません。浦は入り江の谷に寄っています（谷底1.23倍）。対照の「台」は低くも湿ってもいない（0.66倍・0.48倍）ので、測り方は効いています。ただし谷底の物差しは山の町ほど高く出て、「山」の字も1.18倍でした。沢・滝はそれをさらに上回っています。</p></div>
+<div><h2>字ごとの位置（押すと地図がその字になります）</h2>
+<svg class="sc" id="sc" viewBox="0 0 360 330"></svg>
+<p class="note">横：谷底・くぼみにある割合の倍率。縦：1976年に田・水辺だった割合の倍率。どちらも同じ都道府県の町と比べた値で、1が「ふつう」。丸の大きさは町の数。濃い丸は偶然の幅（±2標準偏差）を超えたもの。灰色の字は対照（高い土地を思わせる字）。</p></div>
+<div><h2>地図に出す字</h2><div class="pick" id="pick"></div></div>
+<div><h2>まとまりごとの倍率</h2><table class="tbl" id="tg"></table></div>
+<div><h2>測り方</h2>
+<p class="note"><b>谷底・くぼみ</b>：町の中心の標高が、そこから500m離れた8点の平均より3m以上低いもの（全国の町の34.7%）。山の谷底にも、平地のくぼみにも当たります。平らな低地は周りと高さが変わらないので、ここには入りません。</p>
+<p class="note"><b>1976年に田・水辺</b>：町の中心が入る1kmメッシュで、田・湖沼・河川地・海浜が陸の半分以上を占めるもの（全国の町の22.0%）。1976年の土地利用は、宅地になる前の土地の姿をよく残しています。</p>
+<p class="note"><b>比べ方</b>：同じ都道府県の町の割合を期待値にして、実際との比を出しました。同じ名前が続く町（○○川一区、○○川二区…）はまとめて1つと数えています。偶然の幅（±2標準偏差）を超えたものだけを「関係あり」としました。</p>
+<p class="note"><b>割り引いて見る点</b>：町の位置は住所の代表点で、町の境界ではありません。標高は約70m格子、土地利用は1km格子です。水の字でも、人名や当て字など水と関係のない由来の名前が混じっています。</p>
+<p class="note"><b>この地図から、その土地が水に浸かりやすいと判断しないでください。</b>土地の水の危なさは、市町村のハザードマップで確かめてください。</p></div>
+<p class="src">出典：地名：「Geolonia 住所データ」（株式会社Geolonia、CC BY 4.0）を加工して作成。標高：「地理院タイル（標高タイル）」（国土地理院）を加工して作成。土地利用：「国土数値情報（土地利用3次メッシュ）」1976年（国土交通省）を加工して作成。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。</p>
+</aside>
+</div>
+<script src="../assets/engine.js"></script>
+<script>
+{
+const esc=IRO.esc,S={"groups": [["水の字すべて", 18892, 7243.5, 6636.2, 1.09, 9.8, 4315.5, 4397.8, 0.98, -1.5], ["川と流れ", 8888, 3866.2, 3154.3, 1.23, 16.7, 1823.2, 2136.2, 0.85, -8.4], ["池・沼・湿地", 1584, 500.4, 507.6, 0.99, -0.4, 499.7, 388.6, 1.29, 7.0], ["海と岸", 4708, 1657.0, 1743.2, 0.95, -2.8, 988.9, 1027.4, 0.96, -1.5], ["湧き水と井戸", 3137, 1118.7, 1083.8, 1.03, 1.4, 789.9, 705.2, 1.12, 3.9], ["人が引いた水", 1018, 284.0, 330.4, 0.86, -3.2, 307.0, 240.1, 1.28, 5.3], ["くぼ地", 596, 229.1, 211.1, 1.09, 1.6, 147.6, 137.8, 1.07, 1.0], ["（対照）高い字：山・岡・丘・台・峰・坂・高・上", 13618, 4895.5, 4696.1, 1.04, 3.8, 2523.8, 3017.6, 0.84, -11.0]], "chars": [["川", 4425, 1.15, 7.9, 1.03, 1.0], ["井", 2045, 1.04, 1.5, 1.2, 5.0], ["沢", 2126, 1.4, 13.9, 0.58, -13.0], ["津", 1328, 1.01, 0.3, 1.09, 1.9], ["浜", 1165, 0.89, -3.1, 0.62, -7.5], ["瀬", 1122, 1.13, 3.6, 0.87, -2.5], ["江", 954, 0.76, -5.9, 1.5, 9.3], ["浦", 918, 1.23, 5.8, 0.68, -5.6], ["河", 756, 1.15, 3.5, 1.02, 0.3], ["池", 806, 1.07, 1.4, 1.09, 1.4], ["泉", 775, 1.08, 1.6, 0.98, -0.4], ["堀", 565, 0.77, -3.8, 1.22, 3.2], ["沼", 510, 0.96, -0.7, 1.35, 5.0], ["久保", 374, 1.08, 1.2, 1.05, 0.5], ["滝", 423, 1.63, 9.7, 0.45, -6.7], ["清水", 323, 0.9, -1.4, 1.03, 0.3], ["窪", 216, 1.11, 1.3, 1.07, 0.7], ["堤", 178, 1.04, 0.4, 1.04, 0.3], ["谷地", 122, 0.78, -1.9, 1.57, 4.7], ["潟", 84, 0.54, -3.0, 1.81, 6.3], ["湖", 66, 1.11, 0.7, 1.0, -0.0], ["樋", 130, 0.91, -0.8, 1.4, 2.6], ["溝", 103, 0.9, -0.8, 1.88, 4.9], ["堰", 47, 0.97, -0.2, 1.45, 2.0], ["磯", 125, 1.02, 0.2, 0.92, -0.5], ["山", 5259, 1.18, 10.3, 0.62, -15.9], ["岡", 1241, 1.05, 1.3, 1.25, 5.3], ["台", 1704, 0.66, -10.2, 0.48, -10.9], ["坂", 1081, 1.31, 8.3, 0.71, -5.7]], "base": [0.347, 0.22]};
+const COL=p=>p.l===1&&p.w===1?'#9b59d0':p.w===1?'#2f6fe0':p.l===1?'#f08c1c':'#9aa3a9';
+let C=[],P=[],sel='沼';
+const m=IRO.create({el:document.getElementById('fig'),points:[],landUrl:'../assets/land.json',radius:()=>3,color:COL,
+  tip:p=>`<b>${esc(p.n)}</b><br>${esc(C[p.c])}<br>水の字：${esc(p.k)}<br>周り500mとの高さの差：${p.h==null?'—':p.h+' m'}<br>1976年の田・水辺：${p.u==null?'—':Math.round(p.u*100)+'%'}`});
+const has=(p,c)=>p.n.includes(c);
+function show(c){sel=c;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));m.setFilter(p=>has(p,c));drawSc()}
+fetch('../kotae.json').then(r=>r.json()).then(d=>{C=d.c;P=d.p.map(a=>({n:a[0],c:a[1],k:a[2],lat:a[3],lon:a[4],l:a[5],w:a[6],h:a[7],u:a[8]}));m.setPoints(P);show(sel)});
+const W=S.chars.filter(r=>!['山','岡','台','坂'].includes(r[0]));
+document.getElementById('pick').innerHTML=W.map(r=>`<button data-c="${r[0]}">${r[0]}</button>`).join('');
+document.getElementById('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)};
+const sig=(z)=>Math.abs(z)>=2;
+const cls=(r,z)=>sig(z)?(r>1?'up':'dn'):'';
+document.getElementById('tg').innerHTML='<tr><th>まとまり</th><th>町</th><th>谷底</th><th>田・水辺</th></tr>'+S.groups.map(g=>`<tr><td>${esc(g[0])}</td><td>${g[1].toLocaleString()}</td><td class="${cls(g[4],g[5])}">${g[4].toFixed(2)}</td><td class="${cls(g[8],g[9])}">${g[8].toFixed(2)}</td></tr>`).join('');
+function drawSc(){
+  const x0=.4,x1=1.75,y0=.35,y1=2.0,L=40,R=345,T=12,B=290;
+  const X=v=>L+(Math.min(Math.max(v,x0),x1)-x0)/(x1-x0)*(R-L),Y=v=>B-(Math.min(Math.max(v,y0),y1)-y0)/(y1-y0)*(B-T);
+  let s=`<rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" fill="none" stroke="currentColor" opacity=".15"/>`;
+  s+=`<line x1="${X(1)}" y1="${T}" x2="${X(1)}" y2="${B}" stroke="currentColor" opacity=".35" stroke-dasharray="3 3"/><line x1="${L}" y1="${Y(1)}" x2="${R}" y2="${Y(1)}" stroke="currentColor" opacity=".35" stroke-dasharray="3 3"/>`;
+  for(const v of [.5,1,1.5])s+=`<text class="ax" x="${X(v)}" y="${B+14}" text-anchor="middle">${v}</text>`;
+  for(const v of [.5,1,1.5,2])s+=`<text class="ax" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  s+=`<text class="ax" x="${(L+R)/2}" y="${B+30}" text-anchor="middle">谷底・くぼみ →</text><text class="ax" transform="translate(12 ${(T+B)/2}) rotate(-90)" text-anchor="middle">1976年の田・水辺 →</text>`;
+  s+=`<text class="ax" x="${L+6}" y="${T+14}">平らな低地の水</text><text class="ax" x="${R-6}" y="${B-6}" text-anchor="end">山の谷の水</text><text class="ax" x="${L+6}" y="${B-6}">高く乾いた土地</text>`;
+  for(const r of S.chars){const ctl=['山','岡','台','坂'].includes(r[0]),s1=sig(r[3])||sig(r[5]);const rr=4+Math.sqrt(r[1])/9;
+    const col=ctl?'#8a9096':(r[4]>1.15&&r[2]<1.1?'#2f6fe0':r[2]>1.15&&r[4]<1?'#f08c1c':'#5d7a8c');
+    s+=`<g data-c="${r[0]}"${ctl?'':' style="cursor:pointer"'}><circle cx="${X(r[2])}" cy="${Y(r[4])}" r="${rr}" fill="${col}" fill-opacity="${s1?.85:.3}" stroke="${r[0]===sel?'#ffd400':'none'}" stroke-width="2.5"/><text x="${X(r[2])+rr+2}" y="${Y(r[4])+4}" ${ctl?'font-style="italic" opacity=".7"':''}>${r[0]}</text></g>`}
+  document.getElementById('sc').innerHTML=s;
+}
+document.getElementById('sc').addEventListener('click',e=>{const g=e.target.closest('g[data-c]');if(g&&W.some(r=>r[0]===g.dataset.c))show(g.dataset.c)});
+drawSc();
+}
+</script>
+</body>
+</html>
