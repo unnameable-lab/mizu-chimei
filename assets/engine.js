@@ -11,16 +11,51 @@ window.IRO = (function () {
     const tip = fig.querySelector('.tip');
     let LAND = [], bg = null, pts = o.points || [], filt = () => true, sel = null, shown = [];
     const view = {cx:137.5, cy:37.6, s:40};
+    // 拡大したときだけ、国土地理院の淡色地図（地理院タイル）を下に敷く
+    const TILE_S = o.tileFrom || 150, TILE = 'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', cache = new Map();
+    let tq = null;
+    const attr = document.createElement('a');
+    attr.className = 'gsi-attr'; attr.href = 'https://maps.gsi.go.jp/development/ichiran.html'; attr.target = '_blank'; attr.rel = 'noopener'; attr.textContent = '地理院タイル（淡色地図）';
+    attr.style.cssText = 'position:absolute;right:6px;bottom:6px;z-index:3;font-size:11px;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.8);color:#333;text-decoration:none;display:none';
+    fig.appendChild(attr);
+    const t2lon = (x,z) => x / 2**z * 360 - 180;
+    const t2lat = (y,z) => Math.atan(Math.sinh(Math.PI * (1 - 2*y / 2**z))) * 180 / Math.PI;
+    const lat2t = (la,z) => (1 - Math.log(Math.tan(la*Math.PI/180) + 1/Math.cos(la*Math.PI/180)) / Math.PI) / 2 * 2**z;
+    function tileImg(z,x,y) {
+      const k = z+'/'+x+'/'+y; let im = cache.get(k);
+      if (!im) { im = new Image(); im.onload = () => { if (!tq) tq = requestAnimationFrame(() => { tq = null; draw(); }); }; im.src = TILE.replace('{z}',z).replace('{x}',x).replace('{y}',y); cache.set(k, im); if (cache.size > 600) cache.delete(cache.keys().next().value); }
+      return im;
+    }
+    function drawTiles(r) {
+      ctx.fillStyle = '#e8eef0'; ctx.fillRect(0,0,r.width,r.height);
+      const d = devicePixelRatio || 1;
+      let z = Math.round(Math.log2(K * view.s * 360 / 256 * d)); z = Math.max(5, Math.min(18, z));
+      const lo0 = view.cx - r.width/2/(K*view.s), lo1 = view.cx + r.width/2/(K*view.s);
+      const la1 = view.cy + r.height/2/view.s, la0 = view.cy - r.height/2/view.s;
+      const n = 2**z, x0 = Math.max(0, Math.floor((lo0+180)/360*n)), x1 = Math.min(n-1, Math.floor((lo1+180)/360*n));
+      const y0 = Math.max(0, Math.floor(lat2t(Math.min(la1,85),z))), y1 = Math.min(n-1, Math.floor(lat2t(Math.max(la0,-85),z)));
+      if ((x1-x0+1)*(y1-y0+1) > 400) return;
+      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+        const im = tileImg(z,x,y); if (!im.complete || !im.naturalWidth) continue;
+        const [ax,ay] = P(t2lon(x,z), t2lat(y,z), r), [bx,by] = P(t2lon(x+1,z), t2lat(y+1,z), r);
+        ctx.drawImage(im, ax, ay, bx-ax+.6, by-ay+.6);
+      }
+    }
     function size() { const r = fig.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d,0,0,d,0,0); return r; }
     const P = (lo, la, r) => [r.width/2 + (lo - view.cx) * K * view.s, r.height/2 - (la - view.cy) * view.s];
     const zf = () => Math.pow(view.s / 40, 0.4);
     function draw() {
       const r = size(); ctx.clearRect(0,0,r.width,r.height);
+      const useTiles = view.s >= TILE_S;
+      if (attr) attr.style.display = useTiles ? 'block' : 'none';
+      if (useTiles) drawTiles(r);
+      else {
       ctx.fillStyle = o.landFill || '#c2c5bb'; ctx.strokeStyle = '#8f938a'; ctx.lineWidth = .6;
       for (const poly of LAND) { ctx.beginPath(); poly.forEach((p,i) => { const [x,y] = P(p[0],p[1],r); i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      }
       if (bg && bg.img.complete && bg.on !== false) {
         const [x0,y0] = P(bg.b[0], bg.b[3], r), [x1,y1] = P(bg.b[2], bg.b[1], r);
-        ctx.globalAlpha = bg.alpha || 1; ctx.imageSmoothingEnabled = view.s < 400; ctx.drawImage(bg.img, x0, y0, x1-x0, y1-y0); ctx.globalAlpha = 1;
+        ctx.globalAlpha = (bg.alpha || 1) * (useTiles ? .4 : 1); ctx.imageSmoothingEnabled = useTiles || view.s < 400; ctx.drawImage(bg.img, x0, y0, x1-x0, y1-y0); ctx.globalAlpha = 1;
       }
       shown = [];
       for (const p of pts) { if (!filt(p)) continue; const [x,y] = P(p.lon,p.lat,r); if (x<-30||y<-30||x>r.width+30||y>r.height+30) continue; shown.push({p,x,y,rr:Math.max(1.6,(o.radius ? o.radius(p) : 3) * zf())}); }
