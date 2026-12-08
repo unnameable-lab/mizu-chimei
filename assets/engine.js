@@ -58,7 +58,7 @@ window.IRO = (function () {
         ctx.globalAlpha = (bg.alpha || 1) * (useTiles ? .4 : 1); ctx.imageSmoothingEnabled = useTiles || view.s < 400; ctx.drawImage(bg.img, x0, y0, x1-x0, y1-y0); ctx.globalAlpha = 1;
       }
       shown = [];
-      for (const p of pts) { if (!filt(p)) continue; const [x,y] = P(p.lon,p.lat,r); if (x<-30||y<-30||x>r.width+30||y>r.height+30) continue; shown.push({p,x,y,rr:Math.max(1.6,(o.radius ? o.radius(p) : 3) * zf())}); }
+      for (const p of pts) { if (!filt(p)) continue; const [x,y] = P(p.lon,p.lat,r); if (x<-30||y<-30||x>r.width+30||y>r.height+30) continue; shown.push({p,x,y,rr:Math.max(1.6,(o.radius ? o.radius(p) : 3) * (useTiles ? Math.min(zf(), 2.6) : zf()))}); }
       if (o.line && (o.lineAlways || view.s > 300)) {
         ctx.lineWidth = 1;
         for (const s of shown) { const c = o.line(s.p); if (!c) continue; const [x,y] = P(c[0],c[1],r); ctx.strokeStyle = o.lineColor ? o.lineColor(s.p) : 'rgba(20,20,20,.35)'; ctx.lineWidth = o.lineWidth || 1; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(s.x,s.y); ctx.stroke(); }
@@ -66,7 +66,7 @@ window.IRO = (function () {
       shown.sort((a,b) => (o.dim && o.dim(b.p)) - (o.dim && o.dim(a.p)) || b.rr - a.rr);
       for (const s of shown) {
         const dim = o.dim && o.dim(s.p);
-        ctx.globalAlpha = dim ? .32 : .92;
+        ctx.globalAlpha = useTiles ? (dim ? .2 : .5) : (dim ? .32 : .92); // 地理院地図が出ているときは半透明にして下の地図を見せる
         ctx.beginPath(); ctx.arc(s.x,s.y,s.rr,0,6.2832); ctx.fillStyle = o.color ? o.color(s.p) : COLS[s.p.c] || '#999'; ctx.fill();
         ctx.lineWidth = .7; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.stroke();
         if (o.ring && o.ring(s.p)) { ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(s.x,s.y,s.rr+2.2,0,6.2832); ctx.lineWidth = 1.8; ctx.strokeStyle = '#fff'; ctx.stroke(); }
