@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沼と池の田には、50年たっても家が建たなかった ― 地図の澱</title>
+<meta name="description" content="1976年に田や水辺だった町が、2021年までに宅地になったかどうかを、水の字を持つ町とそれ以外で比べました。沼・潟・池の町は家が建ちにくく、台の町は建ちやすかった。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.sc{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.sc text{font:11px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+.sc .ax{fill:var(--mute);font-size:10.5px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:4px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th{white-space:normal;font-weight:400;font-size:11.5px;color:var(--mute);vertical-align:bottom}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}
+.tbl .up{color:#b23a2a;font-weight:700}.tbl .dn{color:#2f6fe0;font-weight:700}
+.key2 span{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.key2 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pick{display:flex;flex-wrap:wrap;gap:5px}
+.pick button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 10px;font-size:13px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px}
+.nums div{font-size:12px;color:var(--mute)}.nums b{display:block;font-size:22px;color:var(--ink)}
+</style>
+</head>
+<body>
+<header><a class="back" href="../">← 水の地名</a>　<a class="back" href="../kotae/">答え合わせ①</a>　<a class="back" href="https://unnameable-lab.github.io/chizu/">地図の澱</a>
+<h1 style="word-break:keep-all">沼と池の田には、<wbr>50年たっても家が建たなかった</h1>
+<p class="sub">1976年に田や水辺だった町は、全国に約2万6千。そのうち2021年までに家や建物が半分を超えたのは22%でした。水の字を持つ町だけで数えると、この割合がはっきり下がります。とくに沼・潟・池の町は、同じ市町村のほかの町と比べても、家の建ち方が半分から3分の2ほどでした。</p></header>
+<div class="wrap">
+<div class="fig" id="fig">
+<div class="ctl"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-j="all">全国</button><button data-j="tokyo">東京</button><button data-j="osaka">大阪</button><button data-j="tohoku">東北</button></div>
+<div class="tip"></div>
+<div class="key key2"><b style="font-weight:400">1976年に田・水辺だった町が、2021年に</b><br><span><i style="background:#e0482e"></i>建物が半分超</span><span><i style="background:#2f6fe0"></i>田・水辺のまま</span><span><i style="background:#b9a36a"></i>そのほか（畑・森・荒地など）</span></div>
+</div>
+<aside>
+<div><h2>答え</h2><p class="verdict">1976年に田・水辺だった町のうち、2021年に建物が半分を超えた割合を、同じ県の町と比べました。水の字の町は全体で<b>0.89倍</b>。<b>池・沼・湿地の字は0.64倍</b>で、字ごとには<b>潟0.32倍、沼0.48倍、池0.75倍</b>。山の水の<b>沢も0.48倍</b>、<b>井は0.78倍</b>でした。一方で<b>江・浜・津は差がなく</b>、海辺の水の地名は、ほかの町と同じように家が建っています。対照の<b>「台」は1.40倍</b>で、台の名前の田は真っ先に宅地になっていました。</p>
+<p class="note">比べる相手を「同じ市町村のほかの町」に替えても、池・沼・湿地0.66倍、沼0.52倍、台1.31倍と、ほとんど変わりません。都市か田舎かの違いだけでは説明できない差です。</p>
+<div class="nums"><div>全国の町の平均：建物の割合<b>24% → 36%</b></div><div>全国の町の平均：田・水辺の割合<b>27% → 19%</b></div></div></div>
+<div><h2>字ごとの「家の建ちやすさ」</h2>
+<svg class="sc" id="sc" viewBox="0 0 360 420"></svg>
+<p class="note">1976年に田・水辺だった町が、2021年に建物が半分を超えた割合の倍率（同じ都道府県の町と比べて、1が「ふつう」）。濃い丸は偶然の幅（±2標準偏差）を超えたもの。灰色の字は対照（高い土地を思わせる字）。1976年に田・水辺だった町が40未満の字は外しています。丸を押すと地図がその字になります。</p></div>
+<div><h2>地図に出す字</h2><div class="pick" id="pick"></div></div>
+<div><h2>まとまりごとの倍率</h2><table class="tbl" id="tg"></table>
+<p class="note">「家が建った」「田のまま」は、1976年に田・水辺だった町のなかでの割合の倍率。「2021年の市街地」は、すべての町のうち2021年に建物が半分を超えた割合の倍率。赤は多い、青は少ない（偶然の幅を超えたもの）。</p></div>
+<div><h2>測り方</h2>
+<p class="note"><b>田・水辺</b>：町の代表点が入る1kmメッシュで、田・湖沼・河川地・海浜が陸の半分以上を占めるもの。<b>家が建った</b>：同じメッシュで2021年に建物用地が陸の半分以上になったもの。1976年は旧日本測地系、2021年は世界測地系のメッシュに当てています。</p>
+<p class="note"><b>比べ方</b>：1976年に田・水辺だった同じ都道府県の町の割合（全国平均22.4%）を期待値にして、実際との比を出しました。同じ名前が続く町はまとめて1つと数え、偶然の幅（±2標準偏差）を超えたものだけを「関係あり」としました。</p>
+<p class="note"><b>割り引いて見る点</b>：なぜ家が建たなかったのか（地盤がやわらかい、水に浸かりやすい、農地として守られた、名前が嫌われた…）は、このデータからは分かりません。1kmメッシュは町より大きいことがあり、町の位置は住所の代表点です。1976年と2021年では土地利用の分け方が少し違います（建物用地の区分の統合など）。</p>
+<p class="note"><b>この地図から、その土地が水に浸かりやすいと判断しないでください。</b>土地の水の危なさは、市町村のハザードマップで確かめてください。</p></div>
+<p class="src">出典：地名：「Geolonia 住所データ」（株式会社Geolonia、CC BY 4.0）を加工して作成。土地利用：「国土数値情報（土地利用3次メッシュ）」1976年・2021年（国土交通省）を加工して作成。地図の輪郭：「地球地図日本」（国土地理院）を加工して作成。拡大したときの背景地図：「地理院タイル（淡色地図）」（国土地理院）。</p>
+</aside>
+</div>
+<script src="../assets/engine.js"></script>
+<script>
+{
+const esc=IRO.esc,S={"groups": [["水の字すべて", 19001, 0.196, 0.304, 0.284, 0.208, 0.84, -17.6, 4536, 878.5, 983.6, 0.89, -4.1, 1.03, 2.7], ["川と流れ", 8910, 0.16, 0.247, 0.269, 0.203, 0.71, -21.6, 1937, 347.7, 397.5, 0.87, -3.0, 1.05, 2.7], ["池・沼・湿地", 1588, 0.219, 0.347, 0.357, 0.28, 0.88, -4.3, 515, 69.0, 107.0, 0.64, -4.4, 1.15, 4.1], ["海と岸", 4788, 0.215, 0.331, 0.268, 0.187, 0.97, -1.9, 1036, 245.2, 238.4, 1.03, 0.5, 0.97, -1.0], ["湧き水と井戸", 3144, 0.217, 0.346, 0.302, 0.217, 0.87, -6.1, 829, 154.5, 191.0, 0.81, -3.2, 1.06, 1.9], ["人が引いた水", 1018, 0.303, 0.432, 0.335, 0.242, 1.03, 0.7, 313, 62.0, 66.9, 0.93, -0.7, 1.0, -0.1], ["くぼ地", 596, 0.185, 0.311, 0.29, 0.204, 0.78, -4.3, 155, 26.3, 33.9, 0.78, -1.6, 1.04, 0.6], ["（対照）高い字：山・岡・丘・台・峰・坂・高・上", 13639, 0.21, 0.355, 0.249, 0.173, 0.92, -7.6, 2656, 552.3, 592.8, 0.93, -2.0, 0.93, -4.0]], "chars": [["川", 4439, 0.81, -10.1, 1108, 0.91, -1.6, 1.05, 2.0], ["井", 2052, 0.76, -9.5, 552, 0.78, -3.1, 1.06, 1.5], ["沢", 2128, 0.52, -15.8, 373, 0.48, -4.7, 1.0, -0.1], ["津", 1338, 0.83, -5.4, 321, 1.03, 0.3, 1.01, 0.2], ["浜", 1196, 1.22, 6.2, 169, 1.11, 0.8, 0.83, -2.5], ["瀬", 1126, 0.71, -7.8, 237, 0.97, -0.2, 1.07, 1.3], ["江", 964, 0.99, -0.3, 345, 1.12, 1.3, 1.03, 0.6], ["浦", 939, 0.65, -8.3, 138, 0.96, -0.3, 0.93, -1.1], ["河", 756, 0.75, -5.9, 174, 1.08, 0.7, 1.06, 0.8], ["池", 807, 1.01, 0.4, 192, 0.75, -2.4, 1.12, 1.6], ["泉", 775, 1.08, 1.9, 192, 0.93, -0.6, 1.07, 1.2], ["堀", 565, 1.13, 2.9, 169, 0.94, -0.4, 1.04, 0.7], ["沼", 512, 0.72, -5.1, 182, 0.48, -3.3, 1.15, 2.6], ["久保", 374, 0.86, -2.3, 92, 0.73, -1.5, 1.06, 0.7], ["滝", 424, 0.44, -9.3, 48, 0.85, -0.6, 0.97, -0.3], ["清水", 323, 1.14, 2.1, 87, 0.75, -1.3, 1.03, 0.3], ["窪", 216, 0.64, -3.8, 60, 0.89, -0.5, 0.98, -0.2], ["堤", 178, 0.93, -0.9, 45, 1.09, 0.4, 0.99, -0.1], ["谷地", 122, 0.68, -2.1, 65, 0.84, -0.5, 1.13, 1.5], ["潟", 85, 0.34, -3.6, 61, 0.32, -2.3, 1.22, 2.3], ["湖", 66, 0.66, -2.0, 16, 0.74, -0.6, 1.26, 1.3], ["樋", 130, 0.93, -0.7, 42, 0.9, -0.3, 0.82, -1.3], ["溝", 103, 0.83, -1.7, 40, 0.69, -1.2, 0.98, -0.2], ["堰", 47, 0.78, -0.9, 19, 0.94, -0.1, 1.09, 0.5], ["磯", 129, 0.88, -1.1, 31, 0.87, -0.4, 0.93, -0.5], ["山", 5268, 0.8, -12.4, 780, 0.85, -2.3, 0.9, -3.2], ["岡", 1243, 0.87, -3.7, 386, 0.82, -1.9, 1.06, 1.3], ["台", 1704, 1.28, 11.5, 161, 1.4, 3.1, 0.62, -5.2], ["坂", 1082, 0.71, -7.6, 187, 0.74, -2.0, 0.8, -3.1]], "base": [26463, 0.224]};
+const CC={1:'#e0482e',2:'#2f6fe0',3:'#b9a36a'};
+const pc=v=>v==null?'—':Math.round(v*100)+'%';
+let C=[],P=[],sel='';
+const m=IRO.create({el:document.getElementById('fig'),points:[],landUrl:'../assets/land.json',radius:()=>3,color:p=>CC[p.s],
+  tip:p=>`<b>${esc(p.n)}</b><br>${esc(C[p.c])}<br>水の字：${esc(p.k)}<br>田・水辺：${pc(p.w0)} → ${pc(p.w1)}<br>建物：${pc(p.b0)} → ${pc(p.b1)}`});
+const CTL=['山','岡','台','坂'];
+function show(c){sel=c;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));m.setFilter(p=>p.s>0&&(!c||p.n.includes(c)));drawSc()}
+fetch('../takuchi.json').then(r=>r.json()).then(d=>{C=d.c;P=d.p.map(a=>({n:a[0],c:a[1],k:a[2],lat:a[3],lon:a[4],s:a[5],w0:a[6],b0:a[7],w1:a[8],b1:a[9]}));m.setPoints(P);show(sel)});
+const CH=S.chars.filter(r=>r[4]>=40&&r[5]!=null).sort((a,b)=>a[5]-b[5]);
+const W=CH.filter(r=>!CTL.includes(r[0]));
+document.getElementById('pick').innerHTML='<button data-c="">すべて</button>'+W.map(r=>`<button data-c="${r[0]}">${r[0]}</button>`).join('');
+document.getElementById('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)};
+const sig=z=>Math.abs(z)>=2,cls=(r,z)=>sig(z)?(r>1?'up':'dn'):'';
+document.getElementById('tg').innerHTML='<tr><th>まとまり</th><th>田・水辺だった町</th><th>家が建った</th><th>田のまま</th><th>2021年の市街地</th></tr>'+S.groups.map(g=>`<tr><td>${esc(g[0])}</td><td>${g[7].toLocaleString()}</td><td class="${cls(g[10],g[11])}">${g[10].toFixed(2)}</td><td class="${cls(g[12],g[13])}">${g[12].toFixed(2)}</td><td class="${cls(g[5],g[6])}">${g[5].toFixed(2)}</td></tr>`).join('');
+function drawSc(){
+  const x0=.2,x1=1.6,L=44,R=345,T=14,rh=(420-T-40)/CH.length,B=T+rh*CH.length;
+  const X=v=>L+(Math.min(Math.max(v,x0),x1)-x0)/(x1-x0)*(R-L);
+  let s=`<line x1="${X(1)}" y1="${T-4}" x2="${X(1)}" y2="${B}" stroke="currentColor" opacity=".35" stroke-dasharray="3 3"/>`;
+  for(const v of [.4,.6,.8,1,1.2,1.4])s+=`<text class="ax" x="${X(v)}" y="${B+14}" text-anchor="middle">${v}</text>`;
+  s+=`<text class="ax" x="${X(.6)}" y="${B+30}" text-anchor="middle">← 家が建ちにくい</text><text class="ax" x="${X(1.35)}" y="${B+30}" text-anchor="middle">建ちやすい →</text>`;
+  CH.forEach((r,i)=>{const y=T+rh*(i+.5),ctl=CTL.includes(r[0]),sg=sig(r[6]);const col=ctl?'#8a9096':r[5]<1?'#2f6fe0':'#e0482e';
+    s+=`<g data-c="${r[0]}" style="cursor:${ctl?'default':'pointer'}"><rect x="0" y="${y-rh/2}" width="360" height="${rh}" fill="transparent"/><line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="currentColor" opacity=".07"/><text x="${L-6}" y="${y+4}" text-anchor="end"${ctl?' font-style="italic" opacity=".7"':''}>${r[0]}</text><line x1="${X(1)}" y1="${y}" x2="${X(r[5])}" y2="${y}" stroke="${col}" stroke-width="2" opacity="${sg?.8:.3}"/><circle cx="${X(r[5])}" cy="${y}" r="${3+Math.sqrt(r[4])/5}" fill="${col}" fill-opacity="${sg?.9:.3}" stroke="${r[0]===sel?'#ffd400':'none'}" stroke-width="2.5"/><text class="ax" x="${X(r[5])+(r[5]<1?-8-Math.sqrt(r[4])/5:8+Math.sqrt(r[4])/5)}" y="${y+4}" text-anchor="${r[5]<1?'end':'start'}">${r[5].toFixed(2)}</text></g>`});
+  document.getElementById('sc').innerHTML=s}
+document.getElementById('sc').addEventListener('click',e=>{const g=e.target.closest('g[data-c]');if(g&&W.some(r=>r[0]===g.dataset.c))show(g.dataset.c)});
+drawSc();
+}
+</script>
+</body>
+</html>
