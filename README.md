@@ -29,6 +29,7 @@ https://unnameable-lab.github.io/mizu-chimei/kotae/
 |---|---|
 | `index.html` | 地図のページ |
 | `kotae/index.html` | 答え合わせのページ |
+| `水の地名_答え合わせ.xlsx` | 答え合わせの表（答え・まとまり・字・町一覧） |
 | `kotae.json` | 答え合わせに使った町ごとの値（谷底・1976年の田と水辺） |
 | `stats.json` | 倍率と偶然の幅の表 |
 | `data.json` | 地図に載せている町（名前・市区町村・まとまり・字・緯度経度） |
